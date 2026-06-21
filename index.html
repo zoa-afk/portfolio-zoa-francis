@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoa Francis | Reporter - Photographe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="hero">
+    <div class="overlay">
+      <nav>
+        <h1>Zoa <span>Francis</span></h1>
+        <a href="#contact" class="btn-small">Me contacter</a>
+      </nav>
+
+      <section class="hero-content">
+        <div>
+          <p class="tag">Reporter • Photographe • Créateur de contenus</p>
+          <h2>Raconter la vérité en images, informer avec passion.</h2>
+          <p>
+            Photographe passionné et créateur de contenus audiovisuels,
+            je mets mon regard, mon sens du terrain et ma créativité au service de l'information.
+          </p>
+          <div class="buttons">
+            <a href="#realisations" class="btn">Voir mes réalisations</a>
+
+            <a href="Lettre_Motivation_Zoa_Francis_DigitalBTV.pdf" class="btn-outline">
+              Télécharger ma lettre
+            </a>
+
+
+            <a href="attestation/Attestation zoa.pdf" class="btn-outline" download>
+              Télécharger attestation
+            </a>
+
+            <button type="button" class="btn-outline media-button" id="openVideo">
+              Extrait de prestation
+            </button>
+
+            <button type="button" class="btn-outline media-button" id="openPhoto">
+              Ma photo
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section class="section about">
+      <h2>Profil</h2>
+      <p>
+        Passionné par l'image, j'exerce depuis plusieurs années dans les domaines de la photographie,
+        du reportage visuel et de la communication de terrain. Mon parcours m'a permis de développer
+        une forte capacité d'observation, d'écoute et de transmission de l'information.
+      </p>
+    </section>
+
+    <section class="section grid">
+      <div class="card">
+        <h3>Photographie & audiovisuel</h3>
+        <p>Couverture d'événements, prise de vue, cadrage, composition et reportage visuel.</p>
+      </div>
+      <div class="card">
+        <h3>Communication terrain</h3>
+        <p>Animation, sensibilisation, accompagnement de groupes et collaboration avec des acteurs locaux.</p>
+      </div>
+      <div class="card">
+        <h3>Montage & création</h3>
+        <p>Création de contenus avec Lightroom, Canva et outils de montage vidéo.</p>
+      </div>
+    </section>
+
+    <section class="section experience">
+      <h2>Expérience</h2>
+      <div class="timeline">
+        <p><strong>2003 - 2009 :</strong> Photographe de studio chez Photo Zenith</p>
+        <p><strong>2009 - 2017 :</strong> Photographe free-lance</p>
+        <p><strong>2017 - 2018 :</strong> Photographe assistant chez Nicodème Eddy Toukam</p>
+        <p><strong>2018 - 2022 :</strong> Coordonnateur régional du Littoral — Programme Préjeunes / Institut Ruhi
+          Cameroun</p>
+        <p><strong>2022 - 2026 :</strong> Photographe free-lance</p>
+      </div>
+    </section>
+
+    <section class="section" id="realisations">
+      <h2>Réalisations</h2>
+      <div class="portfolio">
+        <div class="work">
+          <h3>Reportage événementiel</h3>
+          <p>Couverture d'activités communautaires, institutionnelles et sociales.</p>
+        </div>
+        <div class="work">
+          <p>Extrait de prestation audiovisuelle.</p>
+        </div>
+        <div class="work">
+          <h3>Création de contenus</h3>
+          <p>Production de visuels et contenus numériques pour la communication.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2>Contact</h2>
+      <p><strong>Téléphone :</strong> 696 15 80 00</p>
+      <p><strong>E-mail :</strong> zoafrancis6@gmail.com</p>
+      <p><strong>Résidence :</strong> Cité CICAM, Douala - Cameroun</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Zoa Francis — Portfolio professionnel</p>
+  </footer>
+
+  <!-- Fenêtre vidéo -->
+  <div class="modal" id="videoModal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" class="close-modal" id="closeVideo">×</button>
+
+      <h3>Extrait de prestation audiovisuelle</h3>
+
+      <video id="portfolioVideo" controls>
+        <source src="video/lv_7565183844266265861_20260619182139.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la lecture vidéo.
+      </video>
+    </div>
+  </div>
+
+  <!-- Fenêtre photo -->
+  <div class="modal" id="photoModal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" class="close-modal" id="closePhoto">×</button>
+
+      <h3>Photo professionnelle</h3>
+
+      <img src="image/file_0000000006e871f4aef4e0ced761ebaf.png" alt="Photo professionnelle de Zoa Francis"
+        class="photo-preview">
+    </div>
+  </div>
+
+  <!-- Fenêtre attestation -->
+  <div class="modal" id="attestationModal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" class="close-modal" id="closeAttestation">×</button>
+
+      <h3>Attestation professionnelle</h3>
+
+      <iframe src="attestation/attestation.pdf" class="attestation-preview">
+      </iframe>
+
+      <a href="attestation/attestation.pdf" target="_blank" class="btn attestation-link">
+        Ouvrir l’attestation dans un nouvel onglet
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const openVideo = document.getElementById("openVideo");
+    const closeVideo = document.getElementById("closeVideo");
+    const videoModal = document.getElementById("videoModal");
+    const portfolioVideo = document.getElementById("portfolioVideo");
+
+    const openPhoto = document.getElementById("openPhoto");
+    const closePhoto = document.getElementById("closePhoto");
+    const photoModal = document.getElementById("photoModal");
+
+    function openModal(modal) {
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    openVideo.addEventListener("click", function () {
+      openModal(videoModal);
+    });
+
+    closeVideo.addEventListener("click", function () {
+      closeModal(videoModal);
+      portfolioVideo.pause();
+      portfolioVideo.currentTime = 0;
+    });
+
+    openPhoto.addEventListener("click", function () {
+      openModal(photoModal);
+    });
+
+    closePhoto.addEventListener("click", function () {
+      closeModal(photoModal);
+    });
+
+    videoModal.addEventListener("click", function (e) {
+      if (e.target === videoModal) {
+        closeModal(videoModal);
+        portfolioVideo.pause();
+        portfolioVideo.currentTime = 0;
+      }
+    });
+
+    photoModal.addEventListener("click", function (e) {
+      if (e.target === photoModal) {
+        closeModal(photoModal);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeModal(videoModal);
+        closeModal(photoModal);
+        portfolioVideo.pause();
+        portfolioVideo.currentTime = 0;
+      }
+    });
+  </script>
+
+</body>
+
+</html>
